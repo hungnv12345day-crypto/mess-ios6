@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: messenger-ios6
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: BEEPER_HOMESERVER
+        value: https://matrix.beeper.com
+      - key: APP_USER
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: BEEPER_ACCESS_TOKEN
+        sync: false
+      - key: MATRIX_USER_ID
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
